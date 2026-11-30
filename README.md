@@ -2,19 +2,30 @@
 
 Nettstedet **https://fuglekort.no**, servert med GitHub Pages fra `main`, rot (`/`).
 
+Fuglekort er serien av kortstokker. Forsiden viser kortstokkene som esker man kan bla i. Hagefugler er ute og lenker til **https://hagefugler.no** (eget repo: hagefugler-nettside, med bestillingslisten). De andre er merket «Kommer», og der kan man be om én e-post når kortstokken kommer.
+
 | Sti | Hva |
 |---|---|
-| `/` (`index.html`, `style.css`, `app.js`, `fuglekort-box.js`, `assets/`) | Hjemmesiden: 3D-esken, fem smakebitkort, kilder, appen, personvern og bestillingslisten (dialogen «Sett deg på listen»). `embed.html` viser bare esken (til iframe). |
-| `assets/google-play-nb-NO.svg` | Googles norske merke «Last ned på Google Play» med lenke til appen i Play-butikken (https://play.google.com/store/apps/details?id=no.fuglekort.hagefugler). Fra Googles merkeside (play.google.com/intl/en_us/badges), som SVG fra [pioug/google-play-badges](https://github.com/pioug/google-play-badges) (synket februar 2026). Brukes uendret; Google krever linjen «Google Play og Google Play-logoen er varemerker for Google LLC.» under. Ved siden av står «For iPhone». Begge vises for alle, så alle ser at appen finnes for begge. På telefoner viser «For iPhone» veiledningen for Hjem-skjermen på iPhone; PC og nettbrett går rett til appen. |
-| `/app/` | Play-versjonen av Hagefugler (Google Play, TWA med pakkenavnet `no.fuglekort.hagefugler`). **Lages av `build.py --play` i repoet fuglekort; ikke endre den her.** |
-| `/personvern/` | Personvernerklæringen for appen og bestillingslisten. Lenket fra appen og fra Play-oppføringen. `#slett` er siden Google krever for sletting, `#bestillingslisten` er delen om lista. |
-| `/vilkar/` | Vilkårene for bestillingslisten: pris, frakt, ingen garanti for trykk, Vipps, angrerett og selgeropplysninger. |
-| `google-apps-script/bekreftelse.gs` | Skriptet som sender bekreftelsen på e-post fra post.fuglekort@gmail.com. Ligger som Google Apps Script i den kontoen; denne kopien har ikke den hemmelige koden. |
-| `supabase/forhandsbestillinger.sql` | Tabellen, tilgangsreglene, telleren og Vipps-lista for bestillingslisten. Kjøres i Supabase-prosjektet til appen. |
+| `/` (`index.html`, `fuglekort.css`, `fuglekort.js`) | Forsiden: kortstokkene, appen og kontakt. `#bestill` sendes videre til https://hagefugler.no/#bestill, og `#sjofugler` o.l. åpner den kortstokken. |
+| `kortstokker.json` | Lista over kortstokkene: `slug`, `navn`, `status` (`ute` eller `kommer`), `url` (for de som er ute), `eske`, `kort` (én linje), `om` og `eksempler`. Ny kortstokk = ny linje. Når en er klar: sett `status` til `ute` og legg inn `url`. |
+| `assets/esker/` | Eskeforsidene (740 × 1024). `hagefugler.webp` er den ekte. De andre er Hagefugler-kunsten med egne farger og navnet satt i Outfit Black, i samme størrelse og plassering. Bytt dem ut når kortstokken har sin egen kunst. |
+| `assets/deling-fuglekort.jpg` | Delingsbildet (1200 × 630) for `og:image`. |
+| `assets/` ellers | Bilder fra den gamle forsiden. `box-front.webp` m.fl. må bli liggende: gamle bekreftelses-e-poster viser dem. |
+| `/app/` | Play-versjonen av Hagefugler (Google Play, TWA med pakkenavnet `no.fuglekort.hagefugler`). **Lages av `build.py --play` i repoet fuglekort; ikke endre den her.** Stengt for søkemotorer i `robots.txt`, så det er hagefugler.no/app som dukker opp i søk. |
+| `/personvern/`, `/vilkar/`, `embed.html` | Videresender til de samme sidene på hagefugler.no (med `#slett`, `#bestillingslisten` osv.). Personvernerklæringen og vilkårene vedlikeholdes **bare i hagefugler-nettside**. |
+| `supabase/kortstokk_varsler.sql` | Tabellen og tilgangsreglene for «Gi meg beskjed». Kjøres i Supabase-prosjektet til appen. |
+| `supabase/forhandsbestillinger.sql`, `google-apps-script/bekreftelse.gs` | Gamle kopier. Bestillingslisten og bekreftelsen vedlikeholdes i hagefugler-nettside. |
 | `/.well-known/assetlinks.json` | Kobler domenet til Android-appen. Har SHA-256 for opplastingsnøkkelen fra PWABuilder og de tre fra Play Console → Appsignering → «Kopier alle sertifikatfingeravtrykk» (appsigneringsnøklene til Google). Mangler Googles nøkkel, viser appen en adresselinje øverst. Bare gyldige fingeravtrykk i lista. |
-| `side.css` | Stilen til personvernerklæringen og vilkårene, i samme stil som hjemmesiden (bare systemfonter) |
+| `favicon.ico`, `icon-192.png`, `apple-touch-icon.png`, `robots.txt`, `sitemap.xml` | Ikon og søk. Forsiden har strukturerte data (`WebSite`, navn «Fuglekort») og Open Graph-tagger. |
 | `CNAME` | `fuglekort.no` |
 | `.nojekyll` | Uten den publiserer ikke Pages mappen `.well-known` |
+
+## Gi meg beskjed når kortstokken kommer
+
+- **Oppsett:** Supabase → SQL Editor → lim inn `supabase/kortstokk_varsler.sql` → Run. Før det virker ikke skjemaet (det viser en feilmelding).
+- **Se lista:** Table Editor → `varsler_per_kortstokk` (antall per kortstokk) eller `kortstokk_varsler` (e-postene).
+- **Når en kortstokk kommer:** send én e-post til alle som venter på den, og slett radene. Påmeldinger eldre enn 24 måneder slettes uansett (se personvernerklæringen på hagefugler.no, `#varsel-kortstokker`).
+- **Nettsiden** kan bare legge inn påmeldinger. E-postene kan ikke leses derfra.
 
 ## Oppdatere appen
 
@@ -32,7 +43,9 @@ Domenet ligger på dette repoet, ikke på fuglekort-repoet: får et prosjektrepo
 
 DNS hos registraren: A-poster for `@` til 185.199.108.153, 185.199.109.153, 185.199.110.153 og 185.199.111.153, AAAA-poster til 2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153 og 2606:50c0:8003::153, CNAME `www` → `jakob-byte-2d.github.io.`, og TXT-posten for verifisering (`_github-pages-challenge-jakob-byte-2d`). Ingen wildcard.
 
-## Bestillingslisten
+## Bestillingslisten (nå på hagefugler.no)
+
+Bestillingslisten ligger på hagefugler.no, og README-en i hagefugler-nettside er den som gjelder. Teksten under er fra da den lå her.
 
 Folk setter seg på listen i bestillingsdialogen på forsiden uten å betale. Pris, frakt og mål står øverst i den nye delen av `app.js` (`PRICE`, `SHIPPING`, `GOAL`, `MAX`) og i vilkårene og SQL-fila (visningen `vipps_krav`). Endrer du dem, endrer du alle tre stedene.
 

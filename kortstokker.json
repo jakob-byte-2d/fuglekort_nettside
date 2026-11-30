@@ -1,0 +1,20 @@
+[
+  {"slug": "hagefugler", "navn": "Hagefugler", "status": "ute", "url": "https://hagefugler.no/", "eske": "assets/esker/hagefugler.webp",
+   "kort": "Fuglene du kan se i og fra hagen.", "om": "50 fugler med ekte bilder eller illustrasjoner, kjennetegn, fun facts og plass til å krysse av."},
+  {"slug": "sjofugler", "navn": "Sjøfugler", "status": "kommer", "eske": "assets/esker/sjofugler.webp",
+   "kort": "Fuglefjell og åpent hav.", "om": "Fuglene på fuglefjellet og ute på havet.", "eksempler": "lunde, havsule, krykkje, lomvi og alke"},
+  {"slug": "kystfugler", "navn": "Kystfugler", "status": "kommer", "eske": "assets/esker/kystfugler.webp",
+   "kort": "Fjære, skjær og strand.", "om": "Fuglene du møter i fjæra, på skjærene og langs stranda.", "eksempler": "tjeld, ærfugl, rødstilk, steinvender og makrellterne"},
+  {"slug": "skogsfugler", "navn": "Skogsfugler", "status": "kommer", "eske": "assets/esker/skogsfugler.webp",
+   "kort": "Granskog, furumo og løvskog.", "om": "Fuglene i skogen, fra de store hønsefuglene til spettene.", "eksempler": "storfugl, orrfugl, jerpe, svartspett og lavskrike"},
+  {"slug": "fjellfugler", "navn": "Fjellfugler", "status": "kommer", "eske": "assets/esker/fjellfugler.webp",
+   "kort": "Over tregrensa.", "om": "Fuglene på snaufjellet og i lyngheiene.", "eksempler": "fjellrype, heilo, boltit, snøspurv og lappspurv"},
+  {"slug": "sjeldne-fugler", "navn": "Sjeldne fugler", "status": "kommer", "eske": "assets/esker/sjeldne-fugler.webp",
+   "kort": "Fugler du ikke ser hver dag.", "om": "Sjeldne gjester og fåtallige hekkefugler i Norge."},
+  {"slug": "rovfugler", "navn": "Rovfugler", "status": "kommer", "eske": "assets/esker/rovfugler.webp",
+   "kort": "Ørner, hauker og falker.", "om": "Rovfuglene i Norge, fra de største ørnene til de små falkene.", "eksempler": "havørn, kongeørn, fiskeørn, hønsehauk og vandrefalk"},
+  {"slug": "ugler", "navn": "Ugler", "status": "kommer", "eske": "assets/esker/ugler.webp",
+   "kort": "Nattens jegere.", "om": "Uglene i Norge, og hvordan du hører og ser dem.", "eksempler": "hubro, kattugle, spurveugle, perleugle og snøugle"},
+  {"slug": "vatmarksfugler", "navn": "Våtmarksfugler", "status": "kommer", "eske": "assets/esker/vatmarksfugler.webp",
+   "kort": "Myr, vann og sumpskog.", "om": "Fuglene ved vann, i myrer og i sumpskog.", "eksempler": "trane, gråhegre, sangsvane, vipe og enkeltbekkasin"}
+]
