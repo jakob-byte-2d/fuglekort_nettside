@@ -1,6 +1,6 @@
 [
   {"slug": "hagefugler", "navn": "Hagefugler", "status": "ute", "url": "https://hagefugler.no/", "eske": "assets/esker/hagefugler.webp",
-   "kort": "Fuglene du kan se i og fra hagen.", "om": "50 fugler med ekte bilder eller illustrasjoner, kjennetegn, fun facts og plass til å krysse av."},
+   "kort": "Fuglene du kan se i og fra hagen.", "om": "50 fugler med ekte bilder, kjennetegn, fun facts og plass til å krysse av."},
   {"slug": "sjofugler", "navn": "Sjøfugler", "status": "kommer", "eske": "assets/esker/sjofugler.webp",
    "kort": "Fuglefjell og åpent hav.", "om": "Fuglene på fuglefjellet og ute på havet.", "eksempler": "lunde, havsule, krykkje, lomvi og alke"},
   {"slug": "kystfugler", "navn": "Kystfugler", "status": "kommer", "eske": "assets/esker/kystfugler.webp",
